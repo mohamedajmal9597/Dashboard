@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Grid Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <h2>Dashboard</h2>
+            </div>
+
+            <ul>
+                <li class="active"><i class="fas fa-home"></i> Home</li>
+                <li><i class="fas fa-chart-bar"></i> Analytics</li>
+                <li><i class="fas fa-users"></i> Users</li>
+                <li><i class="fas fa-cog"></i> Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Welcome, Admin</h1>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div class="profile-info">
+                        <p>Admin</p>
+                        <span>Manager</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <div class="content-header">
+                <h2>Dashboard Overview</h2>
+                <div class="filters">
+                    <button class="filter-btn active">Today</button>
+                    <button class="filter-btn">Week</button>
+                    <button class="filter-btn">Month</button>
+                </div>
+            </div>
+
+            <!-- Four Statistic Cards -->
+            <section class="cards">
+
+                <div class="card card-blue">
+                    <div class="card-header">
+                        <h3>Total Users</h3>
+                        <span class="badge badge-up"><i class="fas fa-arrow-up"></i> 12%</span>
+                    </div>
+                    <p class="card-value">1,250</p>
+                    <div class="card-chart">
+                        <div class="mini-bar" style="height: 30%;"></div>
+                        <div class="mini-bar" style="height: 50%;"></div>
+                        <div class="mini-bar" style="height: 70%;"></div>
+                        <div class="mini-bar" style="height: 90%;"></div>
+                    </div>
+                </div>
+
+                <div class="card card-green">
+                    <div class="card-header">
+                        <h3>Orders</h3>
+                        <span class="badge badge-up"><i class="fas fa-arrow-up"></i> 8%</span>
+                    </div>
+                    <p class="card-value">580</p>
+                    <div class="card-chart">
+                        <div class="mini-bar" style="height: 40%;"></div>
+                        <div class="mini-bar" style="height: 60%;"></div>
+                        <div class="mini-bar" style="height: 45%;"></div>
+                        <div class="mini-bar" style="height: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="card card-orange">
+                    <div class="card-header">
+                        <h3>Revenue</h3>
+                        <span class="badge badge-down"><i class="fas fa-arrow-down"></i> 3%</span>
+                    </div>
+                    <p class="card-value">₹75K</p>
+                    <div class="card-chart">
+                        <div class="mini-bar" style="height: 70%;"></div>
+                        <div class="mini-bar" style="height: 55%;"></div>
+                        <div class="mini-bar" style="height: 80%;"></div>
+                        <div class="mini-bar" style="height: 65%;"></div>
+                    </div>
+                </div>
+
+                <div class="card card-purple">
+                    <div class="card-header">
+                        <h3>Visitors</h3>
+                        <span class="badge badge-up"><i class="fas fa-arrow-up"></i> 24%</span>
+                    </div>
+                    <p class="card-value">8,450</p>
+                    <div class="card-chart">
+                        <div class="mini-bar" style="height: 35%;"></div>
+                        <div class="mini-bar" style="height: 65%;"></div>
+                        <div class="mini-bar" style="height: 80%;"></div>
+                        <div class="mini-bar" style="height: 75%;"></div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            const body = document.body;
+            const toggle = document.querySelector('.theme-toggle');
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                toggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                toggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    </script>
+</body>
+</html>
